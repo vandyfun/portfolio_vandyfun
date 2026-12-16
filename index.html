@@ -1,0 +1,790 @@
+<!-- ... existing code ... -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Tailwind Palette & Custom Typography Setup -->
+  <script>
+<!-- ... existing code ... -->
+</head>
+<body class="antialiased selection:bg-sun selection:text-ink">
+
+  <!-- =========================================================
+       VIEW 1: PUBLIC PORTFOLIO WEBSITE (/)
+  ========================================================== -->
+  <div id="publicView">
+
+    <!-- 1. TOP EDITORIAL NAVIGATION BAR (Clean Public View) -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b-2 border-ink/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Left: Coral Asterisk + Role Label -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-coral group-hover:rotate-45 transition-transform duration-300 shrink-0" viewBox="0 0 40 40" fill="none">
+            <path d="M20 3V37M5.28 11.5L34.72 28.5M34.72 11.5L5.28 28.5" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" />
+          </svg>
+          <div class="leading-none">
+            <span class="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase text-ink block">LEAD UI/UX</span>
+            <span class="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase text-ink block">DESIGNER</span>
+          </div>
+        </a>
+
+        <!-- Center: Pill Badge "CREATIVE PORTFOLIO" + Inline Links -->
+        <div class="hidden md:flex items-center gap-5 lg:gap-7">
+          <a href="#what-i-do" class="text-xs font-extrabold uppercase tracking-wider text-ink hover:text-coral transition">What I Do</a>
+          <a href="#selected-work" class="px-4 py-1.5 rounded-full border-2 border-ink bg-white text-[11px] font-extrabold uppercase tracking-widest text-ink shadow-[2px_2px_0px_#171717] hover:bg-sun transition">
+            CREATIVE PORTFOLIO
+          </a>
+          <a href="#experience" class="text-xs font-extrabold uppercase tracking-wider text-ink hover:text-coral transition">Experience</a>
+        </div>
+
+        <!-- Right: Clean Public CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href="#selected-work"
+            class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-sun hover:bg-amber-300 text-ink border-2 border-ink text-xs font-extrabold uppercase tracking-wide shadow-[3px_3px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px] transition"
+          >
+            <span>Selected Work</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4 shrink-0"></i>
+          </a>
+
+          <a
+            href="#contact"
+            class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-coral hover:bg-coraldark text-white border-2 border-ink text-xs font-extrabold uppercase tracking-wide shadow-[3px_3px_0px_#171717] transition"
+          >
+            <span>Let's Talk</span>
+          </a>
+
+          <!-- Mobile & iPad Hamburger Button (< lg) -->
+          <button
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle Navigation"
+            aria-expanded="false"
+            class="lg:hidden w-10 h-10 rounded-full bg-white border-2 border-ink flex items-center justify-center text-ink shadow-[2px_2px_0px_#171717]"
+          >
+            <i id="menuIconOpen" data-lucide="menu" class="w-5 h-5"></i>
+            <i id="menuIconClose" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Slide-Down Drawer -->
+      <div id="mobileNavDrawer" class="hidden lg:hidden bg-paper border-b-2 border-ink px-4 sm:px-6 py-4 space-y-2 shadow-xl">
+        <div class="pb-2 mb-2 border-b border-ink/15 flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full border-2 border-ink bg-white text-[10px] font-extrabold uppercase tracking-widest">CREATIVE PORTFOLIO</span>
+          <span class="text-[11px] font-bold text-inkmuted">6+ Yrs Experience</span>
+        </div>
+        <a href="#what-i-do" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-extrabold uppercase tracking-wide text-ink hover:bg-sun transition">What I Do</a>
+        <a href="#selected-work" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-extrabold uppercase tracking-wide text-ink hover:bg-sky/40 transition">Selected Work</a>
+        <a href="#experience" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-extrabold uppercase tracking-wide text-ink hover:bg-sun transition">Experience &amp; Education</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-extrabold uppercase tracking-wide text-coral hover:bg-coral/10 transition">Contact Me</a>
+      </div>
+    </header>
+
+    <!-- 2. HERO COLLAGE BANNER -->
+    <section class="relative pt-4 sm:pt-8 lg:pt-10 pb-10 sm:pb-14 lg:pb-16 overflow-hidden">
+<!-- ... existing code ... -->
+          <!-- Brief Bio Summary -->
+          <p class="text-xs sm:text-sm lg:text-[15px] text-inkmuted leading-relaxed max-w-xl">
+            Lead UI/UX Designer dengan <strong>6+ tahun</strong> pengalaman merancang produk digital dan latar belakang desain grafis sejak 2013. Spesialis dalam <strong>telemedicine (YesDok)</strong> &amp; <strong>beauty-tech AI/AR</strong>—memimpin tim desain dari riset hingga <em>developer handoff</em>.
+          </p>
+
+          <!-- Clean Public Action Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a
+              href="#selected-work"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink hover:bg-coral text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider border-2 border-ink shadow-[4px_4px_0px_#F45B3E] transition"
+            >
+              <span>Explore Selected Work</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#contact"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white hover:bg-sun text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider border-2 border-ink shadow-[4px_4px_0px_#171717] transition"
+            >
+              <i data-lucide="mail" class="w-4 h-4 text-coral"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Yellow Organic Blob Backdrop + Blended Portrait (`Fandi.jpg`) + Superpower Sticker -->
+        <div class="md:col-span-5 relative flex items-center justify-center pt-2 md:pt-4">
+<!-- ... existing code ... -->
+    </section>
+
+    <!-- 3. "WHAT I DO" CAPABILITIES STRIP -->
+    <section id="what-i-do" class="relative py-10 sm:py-14 border-t-2 border-ink/10 bg-paper">
+<!-- ... existing code ... -->
+    </section>
+
+    <!-- 4. "SELECTED WORK" SKY-BLUE COLOR-BLOCKED SHOWCASE -->
+    <section id="selected-work" class="relative bg-sky border-y-2 border-ink py-14 sm:py-16 lg:py-20">
+<!-- ... existing code ... -->
+      <!-- Filter Tabs Toolbar (Clean Public View) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="w-full sm:w-auto overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <div id="filterTabs" class="inline-flex items-center gap-2 min-w-max">
+            <button data-filter="All" class="filter-btn active px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-ink text-white border-2 border-ink shadow-[3px_3px_0px_#FDE028] transition">
+              All Works
+            </button>
+            <button data-filter="UI/UX Design" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white text-ink border-2 border-ink hover:bg-sun transition">
+              UI/UX Design
+            </button>
+            <button data-filter="Brand Identity" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white text-ink border-2 border-ink hover:bg-sun transition">
+              Brand Identity
+            </button>
+            <button data-filter="Motion & Video" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white text-ink border-2 border-ink hover:bg-sun transition">
+              Motion &amp; Video
+            </button>
+          </div>
+        </div>
+
+        <span id="publicSyncBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border-2 border-ink text-[11px] font-extrabold text-ink self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="publicSyncText">Portfolio Live</span>
+        </span>
+      </div>
+
+      <!-- Loading State -->
+      <div id="portfolioLoading" class="hidden py-12 text-center">
+        <div class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-white border-2 border-ink shadow-[4px_4px_0px_#171717] text-xs font-extrabold uppercase">
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-coral"></i>
+          <span>Memuat karya portofolio...</span>
+        </div>
+      </div>
+
+      <!-- Portfolio Cards Grid (1-Col Mobile, 2-Col iPad/Tablet, 3-Col Desktop) -->
+      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EXPERIENCE, SKILLS & EDUCATION EDITORIAL TIMELINE -->
+  <section id="experience" class="py-14 sm:py-16 lg:py-20 bg-paper">
+<!-- ... existing code ... -->
+  </section>
+
+  <!-- 6. SPLIT YELLOW + CORAL CONTACT BANNER & SKY-BLUE FOOTER -->
+  <footer id="contact" class="border-t-2 border-ink">
+<!-- ... existing code ... -->
+    <!-- Bottom Sky-Blue Strip with Subtle Admin Lock Link -->
+    <div class="bg-sky border-t-2 border-ink py-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-white drop-shadow-[1px_1px_0px_#171717]">
+          USER-CENTERED DESIGN • CLEAR VISUAL CRAFT.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-white drop-shadow-[1px_1px_0px_#171717]">
+            OPEN TO LEAD UI/UX ROLES &amp; DESIGN PROJECTS
+          </p>
+          <a
+            href="#/admin"
+            onclick="navigateToAdmin(event)"
+            title="Admin CMS Login"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink/15 hover:bg-ink text-white text-[10px] font-extrabold uppercase tracking-wider transition"
+          >
+            <i data-lucide="lock" class="w-3 h-3"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+
+        <a
+          href="mailto:vandyfun@gmail.com"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-sun text-ink border-2 border-ink text-xs font-extrabold uppercase tracking-wider shadow-[3px_3px_0px_#171717] transition"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-sun border border-ink"></span>
+          <span>LET’S WORK TOGETHER!</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  </div>
+  <!-- END OF VIEW 1: PUBLIC PORTFOLIO WEBSITE -->
+
+
+  <!-- =========================================================
+       VIEW 2: ADMIN CMS DASHBOARD & LOGIN (#/admin)
+  ========================================================== -->
+  <div id="adminView" class="hidden min-h-screen bg-paper">
+
+    <!-- Admin Top Header -->
+    <header class="sticky top-0 z-40 bg-ink text-white border-b-2 border-ink">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sun text-ink border-2 border-white flex items-center justify-center font-display text-xl">
+            AA
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-lg sm:text-xl tracking-wide uppercase">PORTFOLIO CMS</span>
+              <span id="dbModePill" class="px-2 py-0.5 rounded-full bg-coral text-white text-[10px] font-extrabold uppercase">Local Mode</span>
+            </div>
+            <p class="text-[11px] text-white/70 hidden sm:block">Ahmad Afandi — Content Management System</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            onclick="navigateToPublic()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-sun text-ink text-xs font-extrabold uppercase tracking-wider transition"
+          >
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Kembali ke Website Publik</span>
+            <span class="sm:hidden">Web Publik</span>
+          </button>
+
+          <button
+            id="adminLogoutBtn"
+            onclick="handleAdminLogout()"
+            class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-coral hover:bg-coraldark text-white text-xs font-extrabold uppercase tracking-wider transition"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SUB-VIEW 2A: ADMIN LOGIN SCREEN -->
+    <section id="adminLoginScreen" class="max-w-md mx-auto px-4 py-12 sm:py-16">
+      <div class="brutal-card p-6 sm:p-8 space-y-6 bg-cardwhite">
+        <div class="space-y-2 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-sun border-2 border-ink shadow-[3px_3px_0px_#171717] flex items-center justify-center mx-auto text-ink">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl text-ink uppercase tracking-wide pt-1">ADMIN CMS LOGIN</h1>
+          <p class="text-xs sm:text-sm text-inkmuted">
+            Masuk untuk menambah, mengedit, atau menghapus karya portofolio Anda secara <em>real-time</em>.
+          </p>
+        </div>
+
+        <!-- Supabase Auth Login Form -->
+        <form id="supabaseLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-ink mb-1">Email Admin</label>
+            <input
+              type="email"
+              id="loginEmail"
+              required
+              placeholder="vandyfun@gmail.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-ink mb-1">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+            />
+          </div>
+
+          <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-coral/15 border border-coral text-xs font-bold text-coraldark"></div>
+
+          <button
+            type="submit"
+            id="loginSubmitBtn"
+            class="w-full py-3 rounded-full bg-ink hover:bg-coral text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider border-2 border-ink shadow-[4px_4px_0px_#FDE028] transition"
+          >
+            Login dengan Supabase Auth
+          </button>
+        </form>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-ink/20"></div>
+          <span class="flex-shrink mx-3 text-[11px] font-extrabold uppercase text-inkmuted">Atau Uji Coba Cepat</span>
+          <div class="flex-grow border-t border-ink/20"></div>
+        </div>
+
+        <!-- Instant Demo Admin Mode Button -->
+        <button
+          type="button"
+          onclick="enterDemoAdminMode()"
+          class="w-full py-3 rounded-full bg-sun hover:bg-amber-300 text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider border-2 border-ink shadow-[4px_4px_0px_#171717] flex items-center justify-center gap-2 transition"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Masuk Mode Demo Admin</span>
+        </button>
+
+        <p class="text-[11px] text-center text-inkmuted leading-relaxed">
+          Belum menghubungkan Supabase? Klik <strong>Mode Demo Admin</strong> di atas untuk langsung mencoba dashboard dan menyalin kode SQL Supabase.
+        </p>
+      </div>
+    </section>
+
+    <!-- SUB-VIEW 2B: AUTHENTICATED ADMIN DASHBOARD -->
+    <section id="adminDashboardScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+      <!-- Top Banner: Supabase Connection & SQL Setup Accordion -->
+      <div class="brutal-card bg-sky/30 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="database" class="w-5 h-5 text-ink"></i>
+              <h2 class="font-display text-2xl text-ink uppercase tracking-wide">Koneksi Database Supabase (GitHub &amp; Vercel Ready)</h2>
+            </div>
+            <p class="text-xs text-inkmuted">
+              Hubungkan proyek Supabase Anda agar seluruh pengunjung website melihat karya terbaru secara <em>live</em>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="toggleSupabasePanel()"
+              class="px-4 py-2 rounded-full bg-white hover:bg-sun text-ink border-2 border-ink text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#171717] transition"
+            >
+              Atur API Key &amp; SQL Setup
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Supabase Credentials & SQL Setup Panel -->
+        <div id="supabaseConfigPanel" class="hidden pt-4 border-t-2 border-ink/15 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Supabase Project URL</label>
+              <input
+                type="url"
+                id="cfgSupabaseUrl"
+                placeholder="https://xyzcompany.supabase.co"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-ink text-xs font-mono focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Supabase Anon Public Key</label>
+              <input
+                type="text"
+                id="cfgSupabaseKey"
+                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-ink text-xs font-mono focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="saveSupabaseCredentials()"
+              class="px-4 py-2 rounded-full bg-ink hover:bg-coral text-white border-2 border-ink text-xs font-extrabold uppercase tracking-wider transition"
+            >
+              Simpan &amp; Hubungkan Supabase
+            </button>
+            <button
+              type="button"
+              onclick="copySupabaseSql()"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sun hover:bg-amber-300 text-ink border-2 border-ink text-xs font-extrabold uppercase tracking-wider transition"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin SQL Setup Supabase</span>
+            </button>
+            <button
+              type="button"
+              onclick="seedInitialDataToSupabase()"
+              id="seedSupabaseBtn"
+              class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-paper text-ink border-2 border-ink text-xs font-extrabold uppercase tracking-wider transition"
+            >
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-coral"></i>
+              <span>Upload 6 Karya Default ke Supabase</span>
+            </button>
+          </div>
+
+          <!-- SQL Preview Box -->
+          <div class="bg-ink text-sun p-4 rounded-2xl border-2 border-ink text-[11px] font-mono overflow-x-auto leading-relaxed">
+            <div class="flex items-center justify-between text-white/60 pb-2 mb-2 border-b border-white/15">
+              <span>Jalankan perintah ini di Supabase → SQL Editor:</span>
+              <span class="text-sun font-bold">PostgreSQL + RLS</span>
+            </div>
+            <pre id="supabaseSqlCode">create table if not exists public.projects (
+  id uuid default gen_random_uuid() primary key,
+  slug text unique not null,
+  title text not null,
+  category text not null,
+  year text default '2025',
+  role text default 'Lead UI/UX Designer',
+  media_url text not null,
+  thumbnail text,
+  summary text not null,
+  challenge text,
+  solution text,
+  tools text[] default '{}',
+  external_link text,
+  created_at timestamptz default now()
+);
+
+alter table public.projects enable row level security;
+
+create policy "Public can read projects"
+  on public.projects for select using (true);
+
+create policy "Authenticated admin can insert projects"
+  on public.projects for insert to authenticated with check (true);
+
+create policy "Authenticated admin can update projects"
+  on public.projects for update to authenticated using (true);
+
+create policy "Authenticated admin can delete projects"
+  on public.projects for delete to authenticated using (true);</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Admin Grid: Left Form (Add / Edit) + Right Project Management List -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT 5 COLS: ADD / EDIT PORTFOLIO FORM -->
+        <div class="lg:col-span-5 brutal-card p-5 sm:p-6 bg-cardwhite space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-ink/10 pb-3">
+            <div>
+              <span id="formModeBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-sun border border-ink text-[10px] font-extrabold uppercase">Tambah Baru</span>
+              <h3 id="adminFormHeading" class="font-display text-2xl sm:text-3xl text-ink uppercase mt-1">Input Karya Portofolio</h3>
+            </div>
+            <button
+              type="button"
+              id="cancelEditBtn"
+              onclick="resetAdminForm()"
+              class="hidden px-3 py-1.5 rounded-full bg-paper border-2 border-ink text-[11px] font-extrabold uppercase hover:bg-coral hover:text-white transition"
+            >
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="adminProjectForm" class="space-y-3.5">
+            <input type="hidden" id="editProjectId" value="" />
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Judul Proyek *</label>
+              <input
+                type="text"
+                id="admTitle"
+                required
+                placeholder="Contoh: YESDOK DOCTOR PANEL"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-ink mb-1">Kategori *</label>
+                <select id="admCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none">
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Brand Identity">Brand Identity</option>
+                  <option value="Motion & Video">Motion &amp; Video</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-ink mb-1">Tahun / Periode</label>
+                <input
+                  type="text"
+                  id="admYear"
+                  placeholder="2025"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Peran &amp; Klien</label>
+              <input
+                type="text"
+                id="admRole"
+                placeholder="Lead UI/UX Designer • PT. YesDok Indonesia"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Link Media (YouTube, Figma, atau Gambar) *</label>
+              <input
+                type="url"
+                id="admMediaUrl"
+                required
+                oninput="updateAdminLivePreview()"
+                placeholder="https://www.youtube.com/watch?v=... atau https://www.figma.com/proto/..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+              />
+              <!-- Live Smart Detection Preview Box -->
+              <div id="adminMediaPreviewBox" class="hidden mt-2.5 rounded-xl overflow-hidden border-2 border-ink bg-paper">
+                <div class="px-3 py-1.5 bg-ink text-white text-[10px] font-extrabold uppercase flex items-center justify-between">
+                  <span id="previewDetectedType">Live Preview</span>
+                  <span>Auto-Detected</span>
+                </div>
+                <div id="adminMediaPreviewContent"></div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Thumbnail URL (Opsional)</label>
+              <input
+                type="url"
+                id="admThumbnail"
+                placeholder="Otomatis dari YouTube jika dikosongkan"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Deskripsi / Ringkasan Proyek *</label>
+              <textarea
+                id="admSummary"
+                rows="3"
+                required
+                placeholder="Jelaskan tujuan proyek, alur pengguna, dan hasil desain..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-ink mb-1">Challenge (Opsional)</label>
+                <input
+                  type="text"
+                  id="admChallenge"
+                  placeholder="Tantangan utama..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink text-xs focus:outline-none focus:bg-sun/20"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-ink mb-1">Solution (Opsional)</label>
+                <input
+                  type="text"
+                  id="admSolution"
+                  placeholder="Solusi desain..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-paper border-2 border-ink text-xs focus:outline-none focus:bg-sun/20"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-ink mb-1">Tools (Pisahkan dengan koma)</label>
+              <input
+                type="text"
+                id="admTools"
+                placeholder="Figma, FigJam, After Effects, Prototyping"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-sm focus:outline-none focus:bg-sun/20"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="adminSaveBtn"
+              class="w-full py-3.5 rounded-full bg-sun hover:bg-amber-300 text-ink font-extrabold text-xs sm:text-sm uppercase tracking-wider border-2 border-ink shadow-[4px_4px_0px_#171717] transition"
+            >
+              Simpan Karya ke Portofolio
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT 7 COLS: PROJECT MANAGEMENT TABLE / LIST -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl text-ink uppercase">Daftar Karya Terpublikasi</h3>
+              <p class="text-xs text-inkmuted">Kelola urutan, edit detail, atau hapus proyek yang tampil di halaman depan.</p>
+            </div>
+            <span id="adminTotalCount" class="px-3 py-1 rounded-full bg-ink text-white text-xs font-extrabold uppercase">
+              0 Proyek
+            </span>
+          </div>
+
+          <div id="adminProjectList" class="space-y-3">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+  <!-- END OF VIEW 2: ADMIN CMS DASHBOARD -->
+
+
+  <!-- =========================================================
+       MODAL 1: HYBRID PROJECT CASE STUDY & MEDIA POP-UP
+  ========================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5 bg-ink/80 backdrop-blur-sm overflow-y-auto">
+<!-- ... existing code ... -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toastBox" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-full bg-ink text-white border-2 border-sun text-xs font-extrabold shadow-xl">
+<!-- ... existing code ... -->
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: SUPABASE CMS + PUBLIC ROUTING + SMART LINK PARSER
+  ========================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * SUPABASE CONFIGURATION (PRODUCTION READY FOR GITHUB & VERCEL)
+     * -------------------------------------------------------------------------
+     * Anda dapat langsung mengisi DEFAULT_SUPABASE_URL dan DEFAULT_SUPABASE_KEY
+     * di bawah ini sebelum push ke GitHub/Vercel, ATAU mengaturnya langsung
+     * melalui panel "Atur API Key & SQL Setup" di halaman /#/admin.
+     * =========================================================================
+     */
+    const DEFAULT_SUPABASE_URL = 'mlfqeboydiwzwzqgovyw';
+    const DEFAULT_SUPABASE_KEY = 'ap-southeast-2';
+
+    // Curated Initial Portfolio Data from Ahmad Afandi's Resume
+    const fallbackProjects = [
+// ... existing code ... -->
+    // =========================================================================
+    // SMART LINK PARSER & MEDIA RENDERER (YouTube / Figma / Image)
+    // =========================================================================
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function isFigmaUrl(url) {
+      return Boolean(url && url.includes('figma.com/'));
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderProjectMedia(url, title) {
+      const safeTitle = escapeHtml(title);
+      const safeUrl = escapeHtml(url);
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        return '<div class="aspect-video w-full bg-black">' +
+          '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + ytId + '?rel=0" title="' + safeTitle + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+          '</div>';
+      }
+
+      if (isFigmaUrl(url)) {
+        const embedUrl = 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(url);
+        return '<div class="aspect-video w-full bg-paper">' +
+          '<iframe class="w-full h-full" src="' + embedUrl + '" title="' + safeTitle + ' Figma Prototype" allowfullscreen></iframe>' +
+          '</div>';
+      }
+
+      const fallbackImg = 'https://placehold.co/960x540/FDE028/171717?text=' + encodeURIComponent(title || 'Preview');
+      return '<div class="w-full max-h-[460px] overflow-hidden flex items-center justify-center bg-paper">' +
+        '<img src="' + safeUrl + '" alt="' + safeTitle + '" class="w-full h-auto object-cover" onerror="this.onerror=null; this.src=\'' + fallbackImg + '\';" />' +
+        '</div>';
+    }
+
+    // Live Preview inside Admin Form
+// ... existing code ... -->
+    // Render Project Management List inside Admin Dashboard
+    function renderAdminProjectList() {
+      const container = document.getElementById('adminProjectList');
+      const countBadge = document.getElementById('adminTotalCount');
+      if (!container) return;
+
+      if (countBadge) countBadge.textContent = projects.length + ' Proyek';
+
+      if (projects.length === 0) {
+        container.innerHTML =
+          '<div class="brutal-card p-8 text-center space-y-2 bg-cardwhite">' +
+            '<p class="font-display text-2xl text-ink uppercase">Belum Ada Karya</p>' +
+            '<p class="text-xs text-inkmuted">Gunakan formulir di sebelah kiri untuk menambahkan karya pertama Anda.</p>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = projects.map((item) => {
+        const mediaUrl = item.media_url || item.mediaUrl || '';
+        const slug = escapeHtml(item.slug || item.id);
+        const keyId = escapeHtml(item.id || item.slug);
+        const safeTitle = escapeHtml(item.title);
+        const safeCategory = escapeHtml(item.category);
+        const safeRole = escapeHtml(item.role || '');
+        const thumbSrc = escapeHtml(item.thumbnail || mediaUrl);
+        const mediaTag = extractYouTubeId(mediaUrl)
+          ? 'YouTube'
+          : (isFigmaUrl(mediaUrl) ? 'Figma' : 'Image');
+
+        return (
+          '<div class="brutal-card p-3.5 sm:p-4 bg-cardwhite flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+            '<div class="flex items-center gap-3.5 min-w-0">' +
+              '<img src="' + thumbSrc + '" alt="' + safeTitle + '" class="w-16 h-16 sm:w-20 sm:h-16 rounded-xl object-cover border-2 border-ink shrink-0 bg-paper" onerror="this.onerror=null; this.src=\'https://placehold.co/160x120/FDE028/171717?text=UI\';" />' +
+              '<div class="min-w-0">' +
+                '<div class="flex flex-wrap items-center gap-1.5 mb-1">' +
+                  '<span class="px-2 py-0.5 rounded-full bg-sun border border-ink text-[10px] font-extrabold uppercase">' + safeCategory + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-full bg-sky/40 border border-ink text-[10px] font-extrabold uppercase">' + mediaTag + '</span>' +
+                '</div>' +
+                '<h4 class="font-display text-lg sm:text-xl text-ink uppercase tracking-wide truncate">' + safeTitle + '</h4>' +
+                '<p class="text-[11px] text-inkmuted truncate">' + safeRole + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 self-end sm:self-center shrink-0">' +
+              '<button type="button" onclick="previewItemFromAdmin(\'' + slug + '\')" title="Lihat Live" class="px-3 py-1.5 rounded-full bg-paper hover:bg-sky text-ink border-2 border-ink text-[11px] font-extrabold uppercase transition">Lihat</button>' +
+              '<button type="button" onclick="editAdminProject(\'' + keyId + '\')" title="Edit Karya" class="px-3 py-1.5 rounded-full bg-sun hover:bg-amber-300 text-ink border-2 border-ink text-[11px] font-extrabold uppercase transition">Edit</button>' +
+              '<button type="button" onclick="deleteAdminProject(\'' + keyId + '\')" title="Hapus Karya" class="px-3 py-1.5 rounded-full bg-coral hover:bg-coraldark text-white border-2 border-ink text-[11px] font-extrabold uppercase transition">Hapus</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+// ... existing code ... -->
+    function renderPortfolioGrid() {
+      const grid = document.getElementById('portfolioGrid');
+      if (!grid) return;
+
+      const filtered = activeFilter === 'All'
+        ? projects
+        : projects.filter((p) => p.category === activeFilter);
+
+      grid.innerHTML = filtered.map((project) => {
+        const mediaUrl = project.media_url || project.mediaUrl || '';
+        const slug = escapeHtml(project.slug || project.id);
+        const safeTitle = escapeHtml(project.title);
+        const safeCategory = escapeHtml(project.category);
+        const thumbSrc = escapeHtml(project.thumbnail || mediaUrl);
+        const fallbackCardImg = 'https://placehold.co/800x600/F6F4EF/171717?text=' + encodeURIComponent(project.title || 'Project');
+        const isVideo = Boolean(extractYouTubeId(mediaUrl));
+        const isFigma = isFigmaUrl(mediaUrl);
+
+        let badgeLabel = safeCategory;
+        if (isVideo) badgeLabel = 'Video / YouTube';
+        if (isFigma) badgeLabel = 'Figma Prototype';
+
+        return (
+          '<article onclick="openProjectModal(\'' + slug + '\')" class="brutal-card p-3.5 sm:p-4 cursor-pointer flex flex-col justify-between group">' +
+            '<div class="relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-ink bg-paper">' +
+              '<img src="' + thumbSrc + '" alt="' + safeTitle + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src=\'' + fallbackCardImg + '\';" />' +
+              '<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 border border-ink text-[10px] font-extrabold uppercase tracking-wider text-ink">' + badgeLabel + '</span>' +
+            '</div>' +
+            '<div class="pt-4 pb-1 px-1 flex items-center justify-between gap-3">' +
+              '<div class="min-w-0">' +
+                '<h3 class="font-display text-xl sm:text-2xl text-ink uppercase tracking-wide truncate group-hover:text-coral transition">' + safeTitle + '</h3>' +
+                '<p class="text-xs font-bold text-inkmuted truncate">' + safeCategory + '</p>' +
+              '</div>' +
+              '<div class="w-10 h-10 rounded-full border-2 border-ink bg-white group-hover:bg-sun flex items-center justify-center shrink-0 transition-colors">' +
+                '<i data-lucide="arrow-right" class="w-4 h-4 text-ink group-hover:translate-x-0.5 transition-transform"></i>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+// ... existing code ... -->
